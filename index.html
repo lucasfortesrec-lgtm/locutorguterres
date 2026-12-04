@@ -163,18 +163,13 @@ h2 em{font-family:var(--serif);font-weight:400;text-transform:none;color:var(--a
 .c-track{display:flex;gap:18px;width:max-content;will-change:transform;padding-right:18px}
 .drag-hint{padding:0 5vw;margin-top:26px;font-family:var(--mono);font-size:11px;letter-spacing:.25em;color:var(--mute);display:flex;align-items:center;gap:12px}
 .drag-hint::before{content:"⟷";color:var(--red);font-size:16px;letter-spacing:0}
-.brand{width:230px;height:120px;flex-shrink:0;border:1px solid var(--line);border-radius:16px;display:grid;place-items:center;background:rgba(20,18,22,.6);backdrop-filter:blur(4px);transition:border-color .35s,background .35s,transform .35s;padding:20px}
-.brand:hover{border-color:var(--red);background:rgba(255,85,0,.08);transform:translateY(-4px)}
-.brand img{max-width:150px;max-height:54px;object-fit:contain;filter:brightness(0) invert(1);opacity:.6;transition:filter .35s,opacity .35s;pointer-events:none}
-.brand:hover img{filter:none;opacity:1}
-.brand.solid img{filter:grayscale(1) contrast(1.1);opacity:.7}
-.brand.wm:hover{background:#f3eee6;border-color:#f3eee6}
+.brand{width:230px;height:120px;flex-shrink:0;border:1.5px solid var(--red);border-radius:16px;display:grid;place-items:center;background:#f6f2ec;transition:transform .35s,box-shadow .35s;padding:20px}
+.brand:hover{transform:translateY(-4px);box-shadow:0 14px 40px -12px rgba(255,85,0,.55)}
+.brand img{max-width:150px;max-height:56px;object-fit:contain;pointer-events:none}
+.brand > span{font-size:19px;font-weight:750;font-variation-settings:"wdth" 112;letter-spacing:.04em;color:#1b181d;text-transform:uppercase;text-align:center}
 .b-icon{display:flex;align-items:center;gap:12px}
 .b-icon img{width:38px;height:38px}
-.b-icon span{font-size:18px}
-.brand:hover .b-icon span{color:var(--ink)}
-.brand span{font-size:20px;font-weight:750;font-variation-settings:"wdth" 115;letter-spacing:.06em;color:var(--mute);text-transform:uppercase;transition:color .35s;text-align:center}
-.brand:hover span{color:var(--ink)}
+.b-icon span{font-size:18px;font-weight:750;font-variation-settings:"wdth" 112;letter-spacing:.04em;color:#1b181d;text-transform:uppercase}
 
 /* processo */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:70px;border-top:1px solid var(--line)}
@@ -460,7 +455,7 @@ sv.innerHTML = CONFIG.services.map(([t,d],i)=>{
 
 function brandHTML(b){
   if(b.logo && b.icon) return `<div class="brand"><div class="b-icon"><img src="${b.logo}" alt="" draggable="false"><span>${b.name}</span></div></div>`;
-  if(b.logo) return `<div class="brand wm${b.solid?' solid':''}"><img src="${b.logo}" alt="${b.name}" draggable="false" onerror="this.parentNode.classList.remove('wm');this.outerHTML='<span>${b.name}</span>'"></div>`;
+  if(b.logo) return `<div class="brand wm${b.solid?' solid':''}"><img src="${b.logo}" alt="${b.name}" draggable="false" onerror="this.outerHTML='<span>${b.name}</span>'"></div>`;
   return `<div class="brand"><span>${b.name}</span></div>`;
 }
 const half = Math.ceil(CONFIG.brands.length/2);
