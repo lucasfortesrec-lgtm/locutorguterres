@@ -121,8 +121,9 @@ h2 em{font-family:var(--serif);font-weight:400;text-transform:none;color:var(--a
 .about{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
 .about-text p{font-size:clamp(18px,1.6vw,22px);line-height:1.6;color:#cfc8bf;margin-top:30px}
 .about-text p strong{color:var(--ink);font-weight:600}
-.mic-wrap{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
-.mic-wrap svg{width:100%;height:100%}
+.mic-wrap{position:relative;aspect-ratio:4/5;max-width:500px;width:100%;justify-self:center}
+.mic-wrap .mic-bg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.junior-photo{position:absolute;left:50%;bottom:0;width:86%;height:auto;transform:translateX(-50%);z-index:2;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);filter:drop-shadow(0 20px 40px rgba(0,0,0,.45))}
 .pulse-ring{fill:none;stroke:var(--red);stroke-width:1;opacity:0;transform-origin:center;animation:pulse 3.6s ease-out infinite}
 .pulse-ring:nth-of-type(2){animation-delay:1.2s}
 .pulse-ring:nth-of-type(3){animation-delay:2.4s}
@@ -294,25 +295,35 @@ footer a:hover{color:var(--red)}
         <p><strong>Junior Guterres</strong> conecta marcas e pessoas de forma afetiva através da voz. A versatilidade na interpretação permite dar voz a projetos muito diferentes: campanhas para internet, rádio e TV, institucionais, vídeos internos, treinamentos, cursos, podcasts, vinhetas e esperas telefônicas.</p>
         <p>Marcas como <strong>Sebrae, Honda, TIM, Claro, Spotify e Carrefour</strong> já falaram com o público na voz dele.</p>
       </div>
-      <div class="mic-wrap reveal" aria-hidden="true">
-        <svg viewBox="0 0 400 400">
-          <circle class="pulse-ring" cx="200" cy="200" r="190"/>
-          <circle class="pulse-ring" cx="200" cy="200" r="190"/>
-          <circle class="pulse-ring" cx="200" cy="200" r="190"/>
-          <circle cx="200" cy="200" r="120" fill="none" stroke="rgba(243,238,230,.12)"/>
+      <div class="mic-wrap reveal">
+        <svg class="mic-bg" viewBox="0 0 400 500" aria-hidden="true">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="55%" r="50%">
+              <stop offset="0" stop-color="#65287a" stop-opacity=".85"/>
+              <stop offset=".6" stop-color="#65287a" stop-opacity=".25"/>
+              <stop offset="1" stop-color="#65287a" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="200" cy="270" r="200" fill="url(#glow)"/>
+          <circle class="pulse-ring" cx="200" cy="270" r="195"/>
+          <circle class="pulse-ring" cx="200" cy="270" r="195"/>
+          <circle class="pulse-ring" cx="200" cy="270" r="195"/>
+          <circle cx="200" cy="270" r="150" fill="none" stroke="rgba(243,238,230,.12)"/>
           <g id="micGroup">
-            <rect x="160" y="95" width="80" height="140" rx="40" fill="#1b181d" stroke="#f3eee6" stroke-width="2"/>
-            <g stroke="rgba(243,238,230,.35)" stroke-width="1.5">
-              <line x1="168" y1="125" x2="232" y2="125"/><line x1="164" y1="140" x2="236" y2="140"/>
-              <line x1="162" y1="155" x2="238" y2="155"/><line x1="162" y1="170" x2="238" y2="170"/>
-              <line x1="162" y1="185" x2="238" y2="185"/><line x1="164" y1="200" x2="236" y2="200"/>
+            <g transform="translate(300 40) rotate(14) scale(.95)">
+              <rect x="-40" y="0" width="80" height="150" rx="40" fill="#1b141f" stroke="#e18b34" stroke-width="2.5"/>
+              <g stroke="rgba(243,238,230,.3)" stroke-width="1.5">
+                <line x1="-32" y1="30" x2="32" y2="30"/><line x1="-36" y1="46" x2="36" y2="46"/>
+                <line x1="-38" y1="62" x2="38" y2="62"/><line x1="-38" y1="78" x2="38" y2="78"/>
+                <line x1="-38" y1="94" x2="38" y2="94"/><line x1="-36" y1="110" x2="36" y2="110"/>
+              </g>
+              <path d="M-62 100 v15 a62 62 0 0 0 124 0 v-15" fill="none" stroke="#e18b34" stroke-width="2.5"/>
+              <line x1="0" y1="177" x2="0" y2="260" stroke="#e18b34" stroke-width="2.5"/>
+              <circle cx="0" cy="128" r="5" fill="#e18b34"/>
             </g>
-            <path d="M135 190 v15 a65 65 0 0 0 130 0 v-15" fill="none" stroke="#f3eee6" stroke-width="2"/>
-            <line x1="200" y1="270" x2="200" y2="310" stroke="#f3eee6" stroke-width="2"/>
-            <line x1="160" y1="310" x2="240" y2="310" stroke="#f3eee6" stroke-width="2"/>
-            <circle cx="200" cy="215" r="5" fill="#e28a33"/>
           </g>
         </svg>
+        <img class="junior-photo" id="juniorPhoto" src="assets/junior.webp" alt="Junior Guterres, locutor profissional" width="596" height="760" loading="lazy">
       </div>
     </div>
   </section>
@@ -612,8 +623,11 @@ if(fine && !reduce){
     card.addEventListener('mouseleave',()=>{cancelAnimationFrame(raf);card.style.transform='';spans.forEach((s,i)=>s.style.height=base[i])});
   });
   // parallax no microfone
-  const mic=document.getElementById('micGroup');
-  addEventListener('mousemove',e=>{mic.style.transform=`translate(${(e.clientX/innerWidth-.5)*16}px,${(e.clientY/innerHeight-.5)*12}px)`;mic.style.transition='transform .4s ease-out'});
+  const mic=document.getElementById('micGroup'), photo=document.getElementById('juniorPhoto');
+  mic.style.transition='transform .5s ease-out'; photo.style.transition='transform .5s ease-out';
+  addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+    mic.style.transform=`translate(${x*-22}px,${y*-14}px)`;
+    photo.style.transform=`translateX(-50%) translate(${x*10}px,${y*6}px)`;});
 }
 </script>
 </body>
