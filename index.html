@@ -70,7 +70,7 @@ nav a:hover::after{width:100%}
 .eyebrow::before{content:"";width:46px;height:1px;background:var(--amber)}
 .hero h1{font-size:clamp(52px,10.5vw,176px);line-height:.88;font-weight:850;font-variation-settings:"wdth" 118;letter-spacing:-.02em;text-transform:uppercase}
 .hero h1 .serif{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;color:var(--red);font-size:1.08em}
-.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
 .hero h1 .line span{display:inline-block;transform:translateY(110%);animation:rise 1.1s cubic-bezier(.2,.8,.2,1) forwards}
 .hero h1 .line:nth-child(2) span{animation-delay:.12s}
 .hero h1 .line:nth-child(3) span{animation-delay:.24s}
@@ -166,6 +166,7 @@ h2 em{font-family:var(--serif);font-weight:400;text-transform:none;color:var(--a
 .brand:hover{border-color:var(--red);background:rgba(255,85,0,.08);transform:translateY(-4px)}
 .brand img{max-width:150px;max-height:54px;object-fit:contain;filter:brightness(0) invert(1);opacity:.6;transition:filter .35s,opacity .35s;pointer-events:none}
 .brand:hover img{filter:none;opacity:1}
+.brand.solid img{filter:grayscale(1) contrast(1.1);opacity:.7}
 .brand.wm:hover{background:#f3eee6;border-color:#f3eee6}
 .b-icon{display:flex;align-items:center;gap:12px}
 .b-icon img{width:38px;height:38px}
@@ -399,13 +400,13 @@ const CONFIG = {
   brands: [
     {name:"Sebrae"},
     {name:"Chevrolet", logo:"logos/chevrolet.svg", icon:true},
-    {name:"Itaú", logo:"https://upload.wikimedia.org/wikipedia/commons/1/19/Ita%C3%BA_Unibanco_logo_2023.svg"},
-    {name:"Heinz", logo:"https://upload.wikimedia.org/wikipedia/commons/0/04/Heinz-logo.svg"},
+    {name:"Itaú", logo:"https://upload.wikimedia.org/wikipedia/commons/1/19/Ita%C3%BA_Unibanco_logo_2023.svg", solid:true},
+    {name:"Heinz", logo:"https://upload.wikimedia.org/wikipedia/commons/0/04/Heinz-logo.svg", solid:true},
     {name:"Spotify", logo:"logos/spotify.svg", icon:true},
     {name:"Sicredi", logo:"https://upload.wikimedia.org/wikipedia/commons/2/2c/Logotipo_do_Sicredi_%282016%29.svg"},
-    {name:"Tramontina", logo:"https://upload.wikimedia.org/wikipedia/commons/e/e2/Tramontina-Logo.svg"},
+    {name:"Tramontina", logo:"https://upload.wikimedia.org/wikipedia/commons/e/e2/Tramontina-Logo.svg", solid:true},
     {name:"Carrefour", logo:"logos/carrefour.svg", icon:true},
-    {name:"Claro", logo:"https://upload.wikimedia.org/wikipedia/commons/c/cc/Claro_logo_%282017%29.svg"},
+    {name:"Claro", logo:"https://upload.wikimedia.org/wikipedia/commons/c/cc/Claro_logo_%282017%29.svg", solid:true},
     {name:"TIM", logo:"https://upload.wikimedia.org/wikipedia/commons/0/02/TIM_logo_%282016-present%29.svg"},
     {name:"Honda", logo:"logos/honda.svg", icon:true},
     {name:"iFood", logo:"logos/ifood.svg", icon:true},
@@ -458,7 +459,7 @@ sv.innerHTML = CONFIG.services.map(([t,d],i)=>{
 
 function brandHTML(b){
   if(b.logo && b.icon) return `<div class="brand"><div class="b-icon"><img src="${b.logo}" alt="" draggable="false"><span>${b.name}</span></div></div>`;
-  if(b.logo) return `<div class="brand wm"><img src="${b.logo}" alt="${b.name}" draggable="false" onerror="this.parentNode.classList.remove('wm');this.outerHTML='<span>${b.name}</span>'"></div>`;
+  if(b.logo) return `<div class="brand wm${b.solid?' solid':''}"><img src="${b.logo}" alt="${b.name}" draggable="false" onerror="this.parentNode.classList.remove('wm');this.outerHTML='<span>${b.name}</span>'"></div>`;
   return `<div class="brand"><span>${b.name}</span></div>`;
 }
 const half = Math.ceil(CONFIG.brands.length/2);
