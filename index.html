@@ -189,6 +189,8 @@ h2 em{font-family:var(--serif);font-weight:400;text-transform:none;color:var(--a
 .contact p{color:var(--mute);margin:30px auto 46px;max-width:520px;line-height:1.6;font-size:18px}
 .contact .ctas{justify-content:center}
 .big-wa{font-size:17px;padding:22px 36px}
+.contact .contact-info{margin:40px auto 0;font-family:var(--mono);font-size:13px;letter-spacing:.08em}
+.contact .contact-info a{color:var(--ink);border-bottom:1px solid var(--red)}
 
 footer{border-top:1px solid var(--line);padding:34px 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.08em;background:rgba(11,10,12,.8)}
 footer .social{display:flex;gap:24px}
@@ -274,8 +276,8 @@ footer a:hover{color:var(--red)}
       <div class="about-text reveal">
         <div class="label"><b>01</b>SOBRE</div>
         <h2>Cada palavra <em>no tom certo.</em></h2>
-        <p><strong>Junior Guterres</strong> é locutor profissional e dá voz a marcas, produtos e histórias. Do spot de varejo cheio de energia ao institucional sóbrio e emocionante, a interpretação é pensada para que a mensagem chegue ao ouvinte do jeito que ela precisa chegar.</p>
-        <p>Gravação com qualidade de estúdio, agilidade na entrega e atenção total ao briefing.</p>
+        <p><strong>Junior Guterres</strong> conecta marcas e pessoas de forma afetiva através da voz. A versatilidade na interpretação permite dar voz a projetos muito diferentes: campanhas para internet, rádio e TV, institucionais, vídeos internos, treinamentos, cursos, podcasts, vinhetas e esperas telefônicas.</p>
+        <p>Marcas como <strong>Sebrae, Honda, TIM, Claro, Spotify e Carrefour</strong> já falaram com o público na voz dele.</p>
       </div>
       <div class="mic-wrap reveal" aria-hidden="true">
         <svg viewBox="0 0 400 400">
@@ -369,8 +371,9 @@ footer a:hover{color:var(--red)}
       <a id="waLink" href="#" target="_blank" rel="noopener" class="btn primary big-wa magnetic">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.4.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.5 3.5C18.2 1.2 15.2 0 12 0 5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.5-8.4z"/></svg>
         Chamar no WhatsApp</a>
-      <a href="https://soundcloud.com/lc-junior-locutor" target="_blank" rel="noopener" class="btn ghost magnetic">SoundCloud ↗</a>
+      <a href="#" class="btn ghost magnetic mailLink">Enviar e-mail</a>
     </div>
+    <p class="reveal contact-info">WhatsApp (54) 9 8401-2346 &nbsp;·&nbsp; <a href="#" class="mailLink" data-show="1">guterreslocutor@gmail.com</a></p>
   </section>
 </main>
 
@@ -388,11 +391,13 @@ footer a:hover{color:var(--red)}
    CONFIGURAÇÃO: edite aqui contatos e marcas
    ========================================================= */
 const CONFIG = {
-  whatsapp: "5548999999999",            // DDI + DDD + número, só dígitos
+  whatsapp: "5554984012346",            // (54) 9 8401-2346
   whatsappMsg: "Olá, Junior! Vim pelo site e gostaria de um orçamento de locução.",
-  instagram: "https://instagram.com/",  // link do Instagram do Junior
+  instagram: "https://www.instagram.com/guterres.jr/",
+  email: "guterreslocutor@gmail.com",
   // Marcas: { name } mostra o nome; { name, logo } mostra o logo; icon:true = símbolo + nome
   brands: [
+    {name:"Sebrae"},
     {name:"Chevrolet", logo:"logos/chevrolet.svg", icon:true},
     {name:"Itaú", logo:"https://upload.wikimedia.org/wikipedia/commons/1/19/Ita%C3%BA_Unibanco_logo_2023.svg"},
     {name:"Heinz", logo:"https://upload.wikimedia.org/wikipedia/commons/0/04/Heinz-logo.svg"},
@@ -428,8 +433,9 @@ const CONFIG = {
     ["Comerciais de TV e internet","Locução em off para filmes publicitários, anúncios em redes sociais e vídeos de campanha."],
     ["Vídeos institucionais","Narração para apresentar empresas, produtos e histórias com credibilidade e emoção."],
     ["Vinhetas e chamadas","Assinaturas de marca, vinhetas de programa, chamadas de evento e identidade sonora."],
-    ["URA e espera telefônica","Mensagens de atendimento eletrônico claras e profissionais para o telefone da sua empresa."],
-    ["Carro de som e eventos","Anúncios para carro de som, abertura de eventos, mestre de cerimônias e chamadas ao vivo."]
+    ["Esperas telefônicas","Mensagens de atendimento e espera telefônica claras e profissionais para a sua empresa."],
+    ["Treinamentos e cursos","Vídeos internos, apresentações, treinamentos, tutoriais e cursos com uma narração clara e envolvente."],
+    ["Podcast","Abertura, vinhetas e locução para podcasts que querem soar profissionais desde o primeiro segundo."]
   ],
   marquee: ["Spot de rádio","Locução em off","Institucional","Vinhetas","Chamadas","URA","Comercial de TV","Narração"]
 };
@@ -438,6 +444,7 @@ const CONFIG = {
 document.getElementById('year').textContent = new Date().getFullYear();
 document.getElementById('waLink').href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG.whatsappMsg)}`;
 document.getElementById('igLink').href = CONFIG.instagram;
+document.querySelectorAll('.mailLink').forEach(a=>{a.href='mailto:'+CONFIG.email;if(a.dataset.show)a.textContent=CONFIG.email});
 
 const mq = document.getElementById('marquee');
 const words = [...CONFIG.marquee, ...CONFIG.marquee];
