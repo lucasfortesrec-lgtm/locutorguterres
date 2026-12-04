@@ -163,13 +163,18 @@ h2 em{font-family:var(--serif);font-weight:400;text-transform:none;color:var(--a
 .c-track{display:flex;gap:18px;width:max-content;will-change:transform;padding-right:18px}
 .drag-hint{padding:0 5vw;margin-top:26px;font-family:var(--mono);font-size:11px;letter-spacing:.25em;color:var(--mute);display:flex;align-items:center;gap:12px}
 .drag-hint::before{content:"⟷";color:var(--red);font-size:16px;letter-spacing:0}
-.brand{width:230px;height:120px;flex-shrink:0;border:1.5px solid var(--red);border-radius:16px;display:grid;place-items:center;background:#f6f2ec;transition:transform .35s,box-shadow .35s;padding:20px}
-.brand:hover{transform:translateY(-4px);box-shadow:0 14px 40px -12px rgba(255,85,0,.55)}
-.brand img{max-width:150px;max-height:56px;object-fit:contain;pointer-events:none}
-.brand > span{font-size:19px;font-weight:750;font-variation-settings:"wdth" 112;letter-spacing:.04em;color:#1b181d;text-transform:uppercase;text-align:center}
+.brand{width:230px;height:120px;flex-shrink:0;border:1.5px solid var(--line);border-radius:16px;display:grid;place-items:center;background:rgba(20,18,22,.6);transition:transform .35s,box-shadow .35s,background .35s,border-color .35s;padding:20px}
+.brand img{max-width:150px;max-height:56px;object-fit:contain;pointer-events:none;filter:brightness(0) invert(1);opacity:.6;transition:filter .35s,opacity .35s}
+.brand.solid img{filter:grayscale(1) contrast(1.1);opacity:.7}
+.brand span{font-weight:750;font-variation-settings:"wdth" 112;letter-spacing:.04em;color:var(--mute);text-transform:uppercase;text-align:center;transition:color .35s}
+.brand > span{font-size:19px}
 .b-icon{display:flex;align-items:center;gap:12px}
 .b-icon img{width:38px;height:38px}
-.b-icon span{font-size:18px;font-weight:750;font-variation-settings:"wdth" 112;letter-spacing:.04em;color:#1b181d;text-transform:uppercase}
+.b-icon span{font-size:18px}
+/* ao passar o mouse: contorno laranja, fundo claro e logo colorida */
+.brand:hover{border-color:var(--red);background:#f6f2ec;transform:translateY(-4px);box-shadow:0 14px 40px -12px rgba(255,85,0,.55)}
+.brand:hover img{filter:none;opacity:1}
+.brand:hover span{color:#1b181d}
 
 /* processo */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:70px;border-top:1px solid var(--line)}
