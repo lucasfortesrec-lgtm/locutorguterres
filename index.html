@@ -491,6 +491,8 @@ document.getElementById('brandsB').innerHTML = [...rowB,...rowB].map(brandHTML).
 function dragCarousel(wrap, speed){
   const track = wrap.querySelector('.c-track');
   let pos=0, vel=0, drag=false, lastX=0, lastT=0, half=0, moved=0, prev=performance.now();
+  const MAXV=9; // velocidade máxima do arremesso (px por quadro)
+  const clampV=v=>Math.max(-MAXV,Math.min(MAXV,v));
   const measure=()=>{half=track.scrollWidth/2};
   measure(); addEventListener('resize',measure); addEventListener('load',measure);
   const wrapPos=()=>{ if(!half) return; while(pos<=-half) pos+=half; while(pos>0) pos-=half; };
@@ -499,17 +501,17 @@ function dragCarousel(wrap, speed){
     if(!drag) return;
     const now=performance.now(), dx=e.clientX-lastX;
     pos+=dx; moved+=Math.abs(dx);
-    vel = dx/Math.max(now-lastT,1)*16; lastX=e.clientX; lastT=now; wrapPos();
+    vel = clampV(dx/Math.max(now-lastT,1)*16); lastX=e.clientX; lastT=now; wrapPos();
   });
   const end=()=>{drag=false;wrap.classList.remove('dragging')};
   wrap.addEventListener('pointerup',end); wrap.addEventListener('pointercancel',end);
   wrap.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation()}},true);
-  wrap.addEventListener('wheel',e=>{ if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();vel-=e.deltaX*.15} },{passive:false});
+  wrap.addEventListener('wheel',e=>{ if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();vel=clampV(vel-e.deltaX*.08)} },{passive:false});
   (function tick(now){
     const dt=Math.min((now-prev)/16.67,3); prev=now;
     if(!drag){
       pos += (vel - (reduceMotion?0:speed))*dt;   // sentido de leitura: conteúdo anda para a esquerda
-      vel *= Math.pow(.95,dt);
+      vel *= Math.pow(.92,dt);
       wrapPos();
     }
     track.style.transform=`translate3d(${pos}px,0,0)`;
