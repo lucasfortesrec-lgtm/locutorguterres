@@ -157,13 +157,20 @@ h2 em{font-family:var(--serif);font-weight:400;text-transform:none;color:var(--a
 .brands .head p{color:var(--mute);max-width:380px;line-height:1.6}
 .carousel{overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .carousel + .carousel{margin-top:18px}
-.c-track{display:flex;gap:18px;width:max-content;animation:scroll 40s linear infinite}
-.carousel.rev .c-track{animation-direction:reverse;animation-duration:46s}
-.carousel:hover .c-track{animation-play-state:paused}
+.carousel{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.carousel.dragging{cursor:grabbing}
+.c-track{display:flex;gap:18px;width:max-content;will-change:transform;padding-right:18px}
+.drag-hint{padding:0 5vw;margin-top:26px;font-family:var(--mono);font-size:11px;letter-spacing:.25em;color:var(--mute);display:flex;align-items:center;gap:12px}
+.drag-hint::before{content:"⟷";color:var(--red);font-size:16px;letter-spacing:0}
 .brand{width:230px;height:120px;flex-shrink:0;border:1px solid var(--line);border-radius:16px;display:grid;place-items:center;background:rgba(20,18,22,.6);backdrop-filter:blur(4px);transition:border-color .35s,background .35s,transform .35s;padding:20px}
 .brand:hover{border-color:var(--red);background:rgba(255,85,0,.08);transform:translateY(-4px)}
-.brand img{max-width:150px;max-height:60px;object-fit:contain;filter:grayscale(1) brightness(1.6);opacity:.75;transition:filter .35s,opacity .35s}
+.brand img{max-width:150px;max-height:54px;object-fit:contain;filter:brightness(0) invert(1);opacity:.6;transition:filter .35s,opacity .35s;pointer-events:none}
 .brand:hover img{filter:none;opacity:1}
+.brand.wm:hover{background:#f3eee6;border-color:#f3eee6}
+.b-icon{display:flex;align-items:center;gap:12px}
+.b-icon img{width:38px;height:38px}
+.b-icon span{font-size:18px}
+.brand:hover .b-icon span{color:var(--ink)}
 .brand span{font-size:20px;font-weight:750;font-variation-settings:"wdth" 115;letter-spacing:.06em;color:var(--mute);text-transform:uppercase;transition:color .35s;text-align:center}
 .brand:hover span{color:var(--ink)}
 
@@ -337,6 +344,7 @@ footer a:hover{color:var(--red)}
     </div>
     <div class="carousel"><div class="c-track" id="brandsA"></div></div>
     <div class="carousel rev"><div class="c-track" id="brandsB"></div></div>
+    <div class="drag-hint">ARRASTE PARA OS LADOS</div>
   </section>
 
   <!-- PROCESSO -->
@@ -383,28 +391,28 @@ const CONFIG = {
   whatsapp: "5548999999999",            // DDI + DDD + número, só dígitos
   whatsappMsg: "Olá, Junior! Vim pelo site e gostaria de um orçamento de locução.",
   instagram: "https://instagram.com/",  // link do Instagram do Junior
-  // Marcas: use { name: "Nome" } ou { name: "Nome", logo: "logos/arquivo.png" }
+  // Marcas: { name } mostra o nome; { name, logo } mostra o logo; icon:true = símbolo + nome
   brands: [
-    {name:"Chevrolet"},
-    {name:"Itaú"},
-    {name:"Heinz"},
-    {name:"Spotify"},
-    {name:"Sicredi"},
-    {name:"Tramontina"},
-    {name:"Carrefour"},
-    {name:"Claro"},
-    {name:"TIM"},
-    {name:"Honda"},
-    {name:"iFood"},
-    {name:"Stihl"},
-    {name:"Marcopolo"},
-    {name:"Fiat"},
-    {name:"C6 Bank"},
-    {name:"Renault"},
-    {name:"Caoa Chery"},
+    {name:"Chevrolet", logo:"logos/chevrolet.svg", icon:true},
+    {name:"Itaú", logo:"https://upload.wikimedia.org/wikipedia/commons/1/19/Ita%C3%BA_Unibanco_logo_2023.svg"},
+    {name:"Heinz", logo:"https://upload.wikimedia.org/wikipedia/commons/0/04/Heinz-logo.svg"},
+    {name:"Spotify", logo:"logos/spotify.svg", icon:true},
+    {name:"Sicredi", logo:"https://upload.wikimedia.org/wikipedia/commons/2/2c/Logotipo_do_Sicredi_%282016%29.svg"},
+    {name:"Tramontina", logo:"https://upload.wikimedia.org/wikipedia/commons/e/e2/Tramontina-Logo.svg"},
+    {name:"Carrefour", logo:"logos/carrefour.svg", icon:true},
+    {name:"Claro", logo:"https://upload.wikimedia.org/wikipedia/commons/c/cc/Claro_logo_%282017%29.svg"},
+    {name:"TIM", logo:"https://upload.wikimedia.org/wikipedia/commons/0/02/TIM_logo_%282016-present%29.svg"},
+    {name:"Honda", logo:"logos/honda.svg", icon:true},
+    {name:"iFood", logo:"logos/ifood.svg", icon:true},
+    {name:"Stihl", logo:"https://upload.wikimedia.org/wikipedia/commons/7/7f/Stihl_Logo.svg"},
+    {name:"Marcopolo", logo:"https://upload.wikimedia.org/wikipedia/commons/f/fd/Logotipo_da_Marcopolo_%282021%29.svg"},
+    {name:"Fiat", logo:"logos/fiat.svg", icon:true},
+    {name:"C6 Bank", logo:"https://upload.wikimedia.org/wikipedia/commons/7/77/Logo_C6_Bank.svg"},
+    {name:"Renault", logo:"logos/renault.svg", icon:true},
+    {name:"Caoa Chery", logo:"https://upload.wikimedia.org/wikipedia/commons/b/b9/Logotipo_da_Caoa.svg"},
+    {name:"Suave", logo:"https://upload.wikimedia.org/wikipedia/commons/0/0d/Suave_Logo.svg"},
+    {name:"Unipar", logo:"https://upload.wikimedia.org/wikipedia/commons/5/52/Logotipo_da_Unipar_Carbocloro.svg"},
     {name:"Veet"},
-    {name:"Suave"},
-    {name:"Unipar"},
     {name:"Betterfly"},
     {name:"Paradise Viagens"},
     {name:"Hotéis Vip"},
@@ -442,13 +450,47 @@ sv.innerHTML = CONFIG.services.map(([t,d],i)=>{
 }).join('');
 
 function brandHTML(b){
-  return `<div class="brand">${b.logo?`<img src="${b.logo}" alt="${b.name}" loading="lazy">`:`<span>${b.name}</span>`}</div>`;
+  if(b.logo && b.icon) return `<div class="brand"><div class="b-icon"><img src="${b.logo}" alt="" draggable="false"><span>${b.name}</span></div></div>`;
+  if(b.logo) return `<div class="brand wm"><img src="${b.logo}" alt="${b.name}" draggable="false" onerror="this.parentNode.classList.remove('wm');this.outerHTML='<span>${b.name}</span>'"></div>`;
+  return `<div class="brand"><span>${b.name}</span></div>`;
 }
 const half = Math.ceil(CONFIG.brands.length/2);
-const rowA = CONFIG.brands.slice(0,half), rowB = CONFIG.brands.slice(half).length ? CONFIG.brands.slice(half) : rowA;
-const fill = row => { let r=[...row]; while(r.length<8) r=r.concat(row); return r; };
-document.getElementById('brandsA').innerHTML = [...fill(rowA),...fill(rowA)].map(brandHTML).join('');
-document.getElementById('brandsB').innerHTML = [...fill(rowB),...fill(rowB)].map(brandHTML).join('');
+const rowA = CONFIG.brands.filter((_,i)=>i%2===0), rowB = CONFIG.brands.filter((_,i)=>i%2===1);
+document.getElementById('brandsA').innerHTML = [...rowA,...rowA].map(brandHTML).join('');
+document.getElementById('brandsB').innerHTML = [...rowB,...rowB].map(brandHTML).join('');
+
+/* carrossel arrastável: rola sozinho no sentido de leitura e segue o empurrão/puxão */
+function dragCarousel(wrap, speed){
+  const track = wrap.querySelector('.c-track');
+  let pos=0, vel=0, drag=false, lastX=0, lastT=0, half=0, moved=0, prev=performance.now();
+  const measure=()=>{half=track.scrollWidth/2};
+  measure(); addEventListener('resize',measure); addEventListener('load',measure);
+  const wrapPos=()=>{ if(!half) return; while(pos<=-half) pos+=half; while(pos>0) pos-=half; };
+  wrap.addEventListener('pointerdown',e=>{drag=true;moved=0;lastX=e.clientX;lastT=performance.now();vel=0;wrap.classList.add('dragging');wrap.setPointerCapture(e.pointerId)});
+  wrap.addEventListener('pointermove',e=>{
+    if(!drag) return;
+    const now=performance.now(), dx=e.clientX-lastX;
+    pos+=dx; moved+=Math.abs(dx);
+    vel = dx/Math.max(now-lastT,1)*16; lastX=e.clientX; lastT=now; wrapPos();
+  });
+  const end=()=>{drag=false;wrap.classList.remove('dragging')};
+  wrap.addEventListener('pointerup',end); wrap.addEventListener('pointercancel',end);
+  wrap.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation()}},true);
+  wrap.addEventListener('wheel',e=>{ if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();vel-=e.deltaX*.15} },{passive:false});
+  (function tick(now){
+    const dt=Math.min((now-prev)/16.67,3); prev=now;
+    if(!drag){
+      pos += (vel - (reduceMotion?0:speed))*dt;   // sentido de leitura: conteúdo anda para a esquerda
+      vel *= Math.pow(.95,dt);
+      wrapPos();
+    }
+    track.style.transform=`translate3d(${pos}px,0,0)`;
+    requestAnimationFrame(tick);
+  })(prev);
+}
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+dragCarousel(document.querySelector('#marcas .carousel:not(.rev)'), .55);
+dragCarousel(document.querySelector('#marcas .carousel.rev'), .38);
 
 const meters = document.getElementById('meters');
 meters.innerHTML = Array.from({length:10},(_,i)=>`<span style="animation-delay:${(i*0.09).toFixed(2)}s;animation-duration:${(0.4+Math.random()*0.5).toFixed(2)}s"></span>`).join('');
