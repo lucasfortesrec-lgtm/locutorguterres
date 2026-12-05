@@ -469,6 +469,7 @@ const CONFIG = {
     {name:"Chevrolet", logo:"logos/chevrolet.svg", icon:true},
     {name:"Itaú", logo:"https://upload.wikimedia.org/wikipedia/commons/1/19/Ita%C3%BA_Unibanco_logo_2023.svg", solid:true},
     {name:"Heinz", logo:"https://upload.wikimedia.org/wikipedia/commons/0/04/Heinz-logo.svg", solid:true},
+    {name:"Mormaii", logo:"logos/mormaii.png"},
     {name:"Spotify", logo:"logos/spotify.svg", icon:true},
     {name:"Sicredi", logo:"https://upload.wikimedia.org/wikipedia/commons/2/2c/Logotipo_do_Sicredi_%282016%29.svg"},
     {name:"Tramontina", logo:"https://upload.wikimedia.org/wikipedia/commons/e/e2/Tramontina-Logo.svg", solid:true},
@@ -534,30 +535,32 @@ const rowA = CONFIG.brands.filter((_,i)=>i%2===0), rowB = CONFIG.brands.filter((
 document.getElementById('brandsA').innerHTML = [...rowA,...rowA].map(brandHTML).join('');
 document.getElementById('brandsB').innerHTML = [...rowB,...rowB].map(brandHTML).join('');
 
-/* carrossel arrastável: rola sozinho no sentido de leitura e segue o empurrão/puxão */
+/* carrossel arrastável: começa no sentido de leitura e passa a rolar sozinho para o lado em que foi empurrado/puxado */
 function dragCarousel(wrap, speed){
   const track = wrap.querySelector('.c-track');
-  let pos=0, vel=0, drag=false, lastX=0, lastT=0, half=0, moved=0, prev=performance.now();
+  let pos=0, vel=0, drag=false, lastX=0, lastT=0, half=0, moved=0, startX=0, prev=performance.now();
+  let dir=-1, autoV=-speed; // -1 = para a esquerda (leitura), 1 = para a direita
   const MAXV=6; // velocidade máxima ao arremessar com o mouse/dedo (px por quadro)
   const clampV=v=>Math.max(-MAXV,Math.min(MAXV,v));
   const measure=()=>{half=track.scrollWidth/2};
   measure(); addEventListener('resize',measure); addEventListener('load',measure);
   const wrapPos=()=>{ if(!half) return; while(pos<=-half) pos+=half; while(pos>0) pos-=half; };
-  wrap.addEventListener('pointerdown',e=>{drag=true;moved=0;lastX=e.clientX;lastT=performance.now();vel=0;wrap.classList.add('dragging');wrap.setPointerCapture(e.pointerId)});
+  wrap.addEventListener('pointerdown',e=>{drag=true;moved=0;startX=e.clientX;lastX=e.clientX;lastT=performance.now();vel=0;wrap.classList.add('dragging');wrap.setPointerCapture(e.pointerId)});
   wrap.addEventListener('pointermove',e=>{
     if(!drag) return;
     const now=performance.now(), dx=e.clientX-lastX;
     pos+=dx; moved+=Math.abs(dx);
     vel = clampV(dx/Math.max(now-lastT,1)*16); lastX=e.clientX; lastT=now; wrapPos();
   });
-  const end=()=>{drag=false;wrap.classList.remove('dragging')};
+  const end=()=>{ if(drag){const net=lastX-startX; if(Math.abs(net)>8) dir=Math.sign(net);} drag=false;wrap.classList.remove('dragging')};
   wrap.addEventListener('pointerup',end); wrap.addEventListener('pointercancel',end);
   wrap.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation()}},true);
-  wrap.addEventListener('wheel',e=>{ if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();vel=clampV(vel-e.deltaX*.15)} },{passive:false});
+  wrap.addEventListener('wheel',e=>{ if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();vel=clampV(vel-e.deltaX*.15);if(Math.abs(e.deltaX)>2)dir=-Math.sign(e.deltaX)} },{passive:false});
   (function tick(now){
     const dt=Math.min((now-prev)/16.67,3); prev=now;
     if(!drag){
-      pos += (vel - (reduceMotion?0:speed))*dt;   // sentido de leitura: conteúdo anda para a esquerda
+      autoV += ((reduceMotion?0:dir*speed) - autoV)*Math.min(.04*dt,1);   // troca de sentido suave
+      pos += (vel + autoV)*dt;
       vel *= Math.pow(.95,dt);
       wrapPos();
     }
