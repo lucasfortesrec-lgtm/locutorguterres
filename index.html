@@ -108,11 +108,11 @@ header.menu-open{backdrop-filter:none;-webkit-backdrop-filter:none;background:tr
 .rec-time b{color:var(--red);font-weight:600}
 
 /* ---------- marquee ---------- */
-.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:26px 0;background:rgba(11,10,12,.55);backdrop-filter:blur(4px)}
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:16px 0;background:rgba(11,10,12,.55);backdrop-filter:blur(4px)}
 .marquee-track{display:flex;width:max-content;animation:scroll 38s linear infinite}
-.marquee-track span{font-size:clamp(28px,4vw,56px);font-weight:800;font-variation-settings:"wdth" 120;text-transform:uppercase;white-space:nowrap;padding:0 28px;display:flex;align-items:center;gap:56px}
-.marquee-track span::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--red)}
-.marquee-track span:nth-child(even){font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;color:transparent;-webkit-text-stroke:1px var(--ink);font-size:clamp(32px,4.6vw,64px)}
+.marquee-track span{font-size:clamp(20px,2.6vw,36px);font-weight:800;font-variation-settings:"wdth" 120;text-transform:uppercase;white-space:nowrap;padding:0 18px;display:flex;align-items:center;gap:36px}
+.marquee-track span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--red)}
+.marquee-track span:nth-child(even){font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;color:transparent;-webkit-text-stroke:1px var(--ink);font-size:clamp(23px,3vw,42px)}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
 /* ---------- seções ---------- */
