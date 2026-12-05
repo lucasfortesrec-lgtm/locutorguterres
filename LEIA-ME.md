@@ -86,8 +86,9 @@ O site está guardado de três formas:
 
 1. **Pasta `_backup/`** (nesta pasta): tem o arquivo `site-junior-guterres-2026-12-05.zip` com
    o site completo e as instruções `COMO-RESTAURAR.md`.
-2. **No GitHub, a "foto" da versão final:** tag `backup-2026-12-05`. Dá para baixar em
-   https://github.com/lucasfortesrec-lgtm/locutorguterres/archive/refs/tags/backup-2026-12-05.zip
+2. **No GitHub, uma cópia congelada da versão final:** branch `backup-2026-12-05`. Para baixar:
+   https://github.com/lucasfortesrec-lgtm/locutorguterres/archive/refs/heads/backup-2026-12-05.zip
+   (não edite essa branch; ela é só para guardar)
 3. **Histórico do GitHub:** toda alteração fica registrada e pode ser desfeita.
 
 Se algo quebrar, peça ao Claude: *"Restaure o site para o backup backup-2026-12-05."*

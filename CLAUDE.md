@@ -189,7 +189,7 @@ sem o Claude ter acesso ao GitHub").
 
 ## 10. Backup e restauração
 
-- Backup no GitHub: tag **`backup-2026-12-05`** (versão finalizada).
-  Restaurar só o site: `git checkout backup-2026-12-05 -- index.html assets logos` e então commit + push.
+- Backup no GitHub: branch **`backup-2026-12-05`** (versão finalizada). **Nunca faça commits nessa branch.**
+  Restaurar só o site: `git fetch origin backup-2026-12-05` → `git checkout origin/backup-2026-12-05 -- index.html assets logos` → commit + push na `main`.
 - Backup em arquivo: `_backup/` no pacote entregue (zip com o site completo + instruções).
-- Antes de uma mudança grande, crie uma nova tag: `git tag backup-AAAA-MM-DD && git push --tags`.
+- Antes de uma mudança grande, crie um novo ponto de backup: `git push origin main:refs/heads/backup-AAAA-MM-DD`.
