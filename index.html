@@ -63,6 +63,10 @@ nav a:hover{color:var(--ink)}
 nav a::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;background:var(--red);transition:width .35s}
 nav a:hover::after{width:100%}
 .onair{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;border:1px solid var(--red);color:var(--red);padding:8px 14px;border-radius:40px}
+.top-actions{display:flex;gap:10px;align-items:center}
+.onair{transition:background .3s,color .3s}
+.onair.ig:hover{background:var(--red);color:var(--bg)}
+.onair svg{width:14px;height:14px}
 .onair i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);animation:blink 1.4s infinite}
 @keyframes blink{50%{opacity:.25}}
 header.menu-open{backdrop-filter:none;-webkit-backdrop-filter:none;background:transparent;border-bottom-color:transparent}
@@ -209,7 +213,10 @@ footer a:hover{color:var(--red)}
   nav.open{display:flex}
   nav a{color:var(--ink)}
   .menu-btn{display:block;position:relative;z-index:10}
-  .onair{display:none}
+  .top-actions{margin-left:auto;margin-right:14px}
+  .top-actions .onair:not(.ig){display:none}
+  .onair.ig{padding:8px 10px}
+  .onair.ig span{display:none}
   .hero-bottom,.about{grid-template-columns:1fr}
   .ctas{justify-content:flex-start}
   .services-grid{grid-template-columns:1fr}
@@ -251,7 +258,11 @@ footer a:hover{color:var(--red)}
     <a href="#servicos">Serviços</a>
     <a href="#contato">Contato</a>
   </nav>
-  <a href="#contato" class="onair"><i></i>ON AIR</a>
+  <div class="top-actions">
+    <a href="#contato" class="onair"><i></i>ON AIR</a>
+    <a href="#" class="onair ig igTop" target="_blank" rel="noopener" aria-label="Instagram do Junior Guterres">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><span>INSTAGRAM</span></a>
+  </div>
   <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">MENU</button>
 </header>
 
@@ -466,6 +477,7 @@ const CONFIG = {
 document.getElementById('year').textContent = new Date().getFullYear();
 document.getElementById('waLink').href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG.whatsappMsg)}`;
 document.getElementById('igLink').href = CONFIG.instagram;
+document.querySelectorAll('.igTop').forEach(a=>a.href=CONFIG.instagram);
 document.querySelectorAll('.mailLink').forEach(a=>{a.href='mailto:'+CONFIG.email;if(a.dataset.show)a.textContent=CONFIG.email});
 
 const mq = document.getElementById('marquee');
