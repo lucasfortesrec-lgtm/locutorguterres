@@ -3,8 +3,8 @@
 Este guia explica como continuar criando e alterando o site do Junior Guterres com o Claude
 sem desconfigurar o que já foi feito.
 
-- **Site no ar:** https://lucasfortesrec-lgtm.github.io/locutorguterres/
-- **Código (GitHub):** https://github.com/lucasfortesrec-lgtm/locutorguterres
+- **Site no ar:** https://guterreslocutor.com.br
+- **Código (GitHub, conta do Junior):** https://github.com/Juniorguterres/guterreslocutor
 
 ---
 
@@ -26,10 +26,10 @@ sem desconfigurar o que já foi feito.
 ### Opção A: pelo app do Claude, com o GitHub (recomendado)
 1. No Claude, crie um **Projeto** novo, por exemplo "Site Junior Guterres".
 2. Conecte o GitHub (Configurações → Conectores) e dê acesso ao repositório
-   **lucasfortesrec-lgtm/locutorguterres**. Se aparecer o pedido para instalar o app do Claude
+   **Juniorguterres/guterreslocutor**. Se aparecer o pedido para instalar o app do Claude
    no GitHub, marque esse repositório.
 3. Na primeira conversa, escreva:
-   > "Abra o repositório lucasfortesrec-lgtm/locutorguterres e leia o CLAUDE.md antes de qualquer alteração."
+   > "Abra o repositório Juniorguterres/guterreslocutor e leia o CLAUDE.md antes de qualquer alteração."
 4. A partir daí, é só pedir as mudanças normalmente. O Claude altera, testa e publica.
 
 ### Opção B: pelo app do Claude no computador, com esta pasta
@@ -42,8 +42,8 @@ sem desconfigurar o que já foi feito.
 
 ### Opção C: Claude Code (terminal)
 ```
-git clone https://github.com/lucasfortesrec-lgtm/locutorguterres
-cd locutorguterres
+git clone https://github.com/Juniorguterres/guterreslocutor
+cd guterreslocutor
 claude
 ```
 O Claude Code lê o `CLAUDE.md` automaticamente.
@@ -71,7 +71,7 @@ O Claude Code lê o `CLAUDE.md` automaticamente.
 
 ## Publicar sem o Claude ter acesso ao GitHub
 
-1. Entre em https://github.com/lucasfortesrec-lgtm/locutorguterres
+1. Entre em https://github.com/Juniorguterres/guterreslocutor
 2. Clique em **Add file → Upload files**.
 3. Arraste os arquivos alterados (ex.: `index.html`, ou o logo novo **dentro da pasta `logos`**).
    Mantenha a mesma estrutura de pastas.
@@ -87,7 +87,7 @@ O site está guardado de três formas:
 1. **Pasta `_backup/`** (nesta pasta): tem o arquivo `site-junior-guterres-2026-12-05.zip` com
    o site completo e as instruções `COMO-RESTAURAR.md`.
 2. **No GitHub, uma cópia congelada da versão final:** branch `backup-2026-12-05`. Para baixar:
-   https://github.com/lucasfortesrec-lgtm/locutorguterres/archive/refs/heads/backup-2026-12-05.zip
+   https://github.com/Juniorguterres/guterreslocutor/archive/refs/heads/backup-2026-12-05.zip
    (não edite essa branch; ela é só para guardar)
 3. **Histórico do GitHub:** toda alteração fica registrada e pode ser desfeita.
 

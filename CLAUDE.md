@@ -12,9 +12,12 @@ pode ser quebrado. Responda ao usuário sempre em **português do Brasil**.
 - **Tecnologia:** HTML + CSS + JavaScript puros, **um único arquivo `index.html`**, sem framework,
   sem build, sem npm. Não introduza React, Tailwind, bundlers, jQuery etc.
 - **Hospedagem:** GitHub Pages.
-  - Repositório: https://github.com/lucasfortesrec-lgtm/locutorguterres (branch `main`, pasta raiz `/`)
-  - Endereço público: https://lucasfortesrec-lgtm.github.io/locutorguterres/
+  - **Repositório oficial:** https://github.com/Juniorguterres/guterreslocutor (conta do Junior; branch `main`, pasta raiz `/`)
+  - **Domínio:** https://guterreslocutor.com.br (arquivo `CNAME` na raiz; **não apague**)
+  - Endereço GitHub de reserva: https://juniorguterres.github.io/guterreslocutor/ (redireciona para o domínio)
   - Cada `push` na `main` publica sozinho em 1 ou 2 minutos.
+  - O repositório `lucasfortesrec-lgtm/locutorguterres` foi onde o site foi desenvolvido; é só
+    histórico/cópia. Faça as alterações no repositório oficial do Junior.
 - **Dependências externas (únicas):** Google Fonts (Archivo, Instrument Serif, JetBrains Mono)
   e o player do SoundCloud (iframe). Todos os logos e imagens ficam **dentro** do repositório.
   Não volte a fazer hotlink de imagens de outros sites.
@@ -32,6 +35,7 @@ logos/              ← logos das marcas do carrossel (PNG/SVG com fundo transpa
 CLAUDE.md           ← este manual (para o Claude)
 LEIA-ME.md          ← guia para a pessoa (humano)
 README.md           ← descrição curta do repositório
+CNAME               ← domínio guterreslocutor.com.br (GitHub Pages)
 ```
 
 Se você recebeu isto como **pasta** (pacote), a pasta `_backup/` contém o backup de emergência.
@@ -185,7 +189,7 @@ sem o Claude ter acesso ao GitHub").
 - Instagram: **@juniorguterresvoz** (o perfil @guterres.jr é antigo, não use).
 - Textos do Sobre e dos serviços vieram da bio do Junior no SoundCloud. Não invente números,
   anos de carreira, prêmios ou depoimentos.
-- O Junior também tem o domínio **guterreslocutor.com.br** (ainda não apontado para este site).
+- Domínio oficial: **guterreslocutor.com.br**, apontado para o GitHub Pages do repositório do Junior.
 
 ## 10. Backup e restauração
 
