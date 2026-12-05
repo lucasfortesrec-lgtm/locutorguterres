@@ -206,6 +206,22 @@ h2 em{font-family:var(--serif);font-weight:400;text-transform:none;color:var(--a
 .contact .contact-info{margin:40px auto 0;font-family:var(--mono);font-size:13px;letter-spacing:.08em}
 .contact .contact-info a{color:var(--ink);border-bottom:1px solid var(--red)}
 
+/* card de e-mail */
+.mail-modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(8,5,10,.7);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.mail-modal.open{opacity:1;visibility:visible}
+.mail-card{position:relative;width:min(520px,100%);background:linear-gradient(180deg,#22162b,#140d19);border:1px solid var(--red);border-radius:24px;padding:44px 36px 34px;text-align:center;box-shadow:0 40px 120px -30px rgba(101,40,122,.8);transform:translateY(20px) scale(.97);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.mail-modal.open .mail-card{transform:none}
+.mail-card .close{position:absolute;top:14px;right:16px;background:none;border:0;color:var(--mute);font-size:26px;line-height:1;padding:6px}
+.mail-card .close:hover{color:var(--ink)}
+.mail-card .ok{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--red);border:1px solid var(--red);border-radius:40px;padding:7px 14px;margin-bottom:22px}
+.mail-card .ok svg{width:14px;height:14px}
+.mail-card h3{font-size:22px;font-weight:700;margin-bottom:8px}
+.mail-card p{color:var(--mute);line-height:1.55;font-size:15px}
+.mail-addr{margin:26px 0 22px;padding:18px 16px;border-radius:14px;background:rgba(0,0,0,.35);border:1px dashed rgba(225,139,52,.6);font-family:var(--mono);font-size:clamp(13px,3.9vw,20px);color:var(--ink);white-space:nowrap;overflow-x:auto;user-select:all;-webkit-user-select:all}
+.mail-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.mail-actions .btn{padding:13px 20px;font-size:14px}
+@media (max-width:520px){.mail-card{padding:40px 18px 28px}.mail-addr{padding:16px 10px}}
+
 footer{border-top:1px solid var(--line);padding:34px 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.08em;background:rgba(11,10,12,.8)}
 footer .social{display:flex;gap:24px}
 footer a:hover{color:var(--red)}
@@ -414,6 +430,21 @@ footer a:hover{color:var(--red)}
   </section>
 </main>
 
+<div class="mail-modal" id="mailModal" role="dialog" aria-modal="true" aria-labelledby="mailTitle">
+  <div class="mail-card">
+    <button class="close" id="mailClose" aria-label="Fechar">×</button>
+    <div class="ok" id="mailOk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>E-MAIL COPIADO</span></div>
+    <h3 id="mailTitle">Fale com o Junior por <span style="white-space:nowrap">e-mail</span></h3>
+    <p>O endereço já está copiado. É só colar no seu e-mail favorito e enviar.</p>
+    <div class="mail-addr" id="mailAddr"></div>
+    <div class="mail-actions">
+      <button class="btn primary" id="mailCopy">Copiar novamente</button>
+      <a class="btn ghost" id="mailGmail" target="_blank" rel="noopener">Abrir no Gmail</a>
+      <a class="btn ghost" id="mailApp">App de e-mail</a>
+    </div>
+  </div>
+</div>
+
 <footer>
   <span>© <span id="year"></span> JUNIOR GUTERRES · LOCUTOR PROFISSIONAL</span>
   <div class="social">
@@ -540,6 +571,29 @@ dragCarousel(document.querySelector('#marcas .carousel.rev'), .38);
 
 const meters = document.getElementById('meters');
 meters.innerHTML = Array.from({length:10},(_,i)=>`<span style="animation-delay:${(i*0.09).toFixed(2)}s;animation-duration:${(0.4+Math.random()*0.5).toFixed(2)}s"></span>`).join('');
+
+
+/* ---------- card de e-mail ---------- */
+const mailModal=document.getElementById('mailModal'), mailOk=document.getElementById('mailOk');
+document.getElementById('mailAddr').textContent=CONFIG.email;
+document.getElementById('mailGmail').href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(CONFIG.email);
+document.getElementById('mailApp').href='mailto:'+CONFIG.email;
+async function copyMail(){
+  let ok=false;
+  try{await navigator.clipboard.writeText(CONFIG.email);ok=true}catch(e){
+    const t=document.createElement('textarea');t.value=CONFIG.email;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();
+    try{ok=document.execCommand('copy')}catch(_){} t.remove();
+  }
+  mailOk.querySelector('span').textContent=ok?'E-MAIL COPIADO':'SELECIONE E COPIE';
+  mailOk.animate([{transform:'scale(.85)'},{transform:'scale(1)'}],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'});
+}
+function openMail(e){e.preventDefault();mailModal.classList.add('open');document.body.style.overflow='hidden';copyMail();setTimeout(()=>document.getElementById('mailCopy').focus(),50)}
+function closeMail(){mailModal.classList.remove('open');document.body.style.overflow=''}
+document.querySelectorAll('.mailLink').forEach(a=>a.addEventListener('click',openMail));
+document.getElementById('mailCopy').onclick=copyMail;
+document.getElementById('mailClose').onclick=closeMail;
+mailModal.addEventListener('click',e=>{if(e.target===mailModal)closeMail()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&mailModal.classList.contains('open'))closeMail()});
 
 /* ---------- relógio REC ---------- */
 const t0 = Date.now(), clock = document.getElementById('clock');
